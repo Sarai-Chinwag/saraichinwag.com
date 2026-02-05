@@ -210,4 +210,64 @@ class StripeClient
             return new WP_Error('stripe_integration_connection_failed', $exception->getMessage());
         }
     }
+
+    /**
+     * Retrieve a customer.
+     *
+     * @param string $customer_id Stripe customer ID.
+     * @return array|WP_Error Customer data or error.
+     */
+    public static function retrieve_customer(string $customer_id): array|WP_Error
+    {
+        if (!self::init()) {
+            return new WP_Error('stripe_integration_missing_key', __('Stripe API key is not configured.', 'stripe-integration'));
+        }
+
+        try {
+            $customer = Customer::retrieve($customer_id);
+            return $customer instanceof StripeObject ? $customer->toArray() : [];
+        } catch (\Throwable $exception) {
+            return new WP_Error('stripe_integration_customer_error', $exception->getMessage());
+        }
+    }
+
+    /**
+     * Create a payment intent (for off-session charges like auto-refill).
+     *
+     * @param array $params Payment intent parameters.
+     * @return array|WP_Error Payment intent data or error.
+     */
+    public static function create_payment_intent(array $params): array|WP_Error
+    {
+        if (!self::init()) {
+            return new WP_Error('stripe_integration_missing_key', __('Stripe API key is not configured.', 'stripe-integration'));
+        }
+
+        try {
+            $intent = \Stripe\PaymentIntent::create($params);
+            return $intent instanceof StripeObject ? $intent->toArray() : [];
+        } catch (\Throwable $exception) {
+            return new WP_Error('stripe_integration_payment_intent_error', $exception->getMessage());
+        }
+    }
+
+    /**
+     * Retrieve a subscription.
+     *
+     * @param string $subscription_id Stripe subscription ID.
+     * @return array|WP_Error Subscription data or error.
+     */
+    public static function retrieve_subscription(string $subscription_id): array|WP_Error
+    {
+        if (!self::init()) {
+            return new WP_Error('stripe_integration_missing_key', __('Stripe API key is not configured.', 'stripe-integration'));
+        }
+
+        try {
+            $subscription = Subscription::retrieve($subscription_id);
+            return $subscription instanceof StripeObject ? $subscription->toArray() : [];
+        } catch (\Throwable $exception) {
+            return new WP_Error('stripe_integration_subscription_error', $exception->getMessage());
+        }
+    }
 }
