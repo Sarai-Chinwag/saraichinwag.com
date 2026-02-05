@@ -15,6 +15,7 @@ if (!defined('ABSPATH')) {
 define('STRIPE_INTEGRATION_VERSION', '1.0.0');
 define('STRIPE_INTEGRATION_PATH', plugin_dir_path(__FILE__));
 define('STRIPE_INTEGRATION_URL', plugin_dir_url(__FILE__));
+define('STRIPE_INTEGRATION_BASENAME', plugin_basename(__FILE__));
 
 $autoload = STRIPE_INTEGRATION_PATH . 'vendor/autoload.php';
 if (file_exists($autoload)) {
@@ -29,6 +30,11 @@ add_action('plugins_loaded', static function (): void {
     $plugin = new StripeIntegration\Plugin();
     $plugin->register();
 });
+
+// Load text domain.
+add_action('init', static function (): void {
+    load_plugin_textdomain('stripe-integration', false, dirname(STRIPE_INTEGRATION_BASENAME) . '/languages');
+}, 5);
 
 /**
  * Check if Stripe is configured.

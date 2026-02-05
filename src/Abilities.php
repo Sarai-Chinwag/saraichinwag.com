@@ -15,6 +15,31 @@ class Abilities
             return;
         }
 
+        // Register abilities on the correct hook.
+        add_action('wp_abilities_api_init', [$this, 'register_abilities']);
+        add_action('wp_abilities_api_categories_init', [$this, 'register_categories']);
+    }
+
+    /**
+     * Register ability category.
+     */
+    public function register_categories(): void
+    {
+        if (!function_exists('wp_register_ability_category')) {
+            return;
+        }
+
+        wp_register_ability_category('stripe', [
+            'title'       => __('Stripe', 'stripe-integration'),
+            'description' => __('Stripe payment integration abilities.', 'stripe-integration'),
+        ]);
+    }
+
+    /**
+     * Register abilities with the WordPress Abilities API.
+     */
+    public function register_abilities(): void
+    {
         wp_register_ability('stripe_get_config', [
             'title'       => __('Get Stripe Configuration', 'stripe-integration'),
             'description' => __('Returns current Stripe configuration status (without revealing secrets).', 'stripe-integration'),
@@ -35,14 +60,6 @@ class Abilities
             'callback'    => [$this, 'get_webhook_url'],
             'category'    => 'stripe',
         ]);
-
-        // Register the category.
-        if (function_exists('wp_register_ability_category')) {
-            wp_register_ability_category('stripe', [
-                'title'       => __('Stripe', 'stripe-integration'),
-                'description' => __('Stripe payment integration abilities.', 'stripe-integration'),
-            ]);
-        }
     }
 
     /**
