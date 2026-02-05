@@ -1,0 +1,14 @@
+{
+    "name": "sarai-chinwag/stripe-integration",
+    "description": "Generic Stripe integration for WordPress",
+    "type": "wordpress-plugin",
+    "require": {
+        "php": ">=8.1",
+        "stripe/stripe-php": "^16.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "StripeIntegration\\": "src/"
+        }
+    }
+}
