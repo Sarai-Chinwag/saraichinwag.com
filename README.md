@@ -5,7 +5,7 @@ Generic Stripe payment integration for WordPress plugins. Provides a single sour
 ## Requirements
 
 - PHP 8.1+
-- WordPress 6.4+ (6.9+ for Abilities API support)
+- WordPress 6.9+
 - Composer
 
 ## Installation
