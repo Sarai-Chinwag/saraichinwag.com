@@ -5,7 +5,7 @@ Generic Stripe payment integration for WordPress plugins. Provides a single sour
 ## Requirements
 
 - PHP 8.1+
-- WordPress 6.4+
+- WordPress 6.4+ (6.9+ for Abilities API support)
 - Composer
 
 ## Installation
@@ -172,9 +172,9 @@ $session = StripeClient::retrieve_checkout_session($session_id);
 $result = StripeClient::validate_configuration(); // returns true or WP_Error
 ```
 
-## WordPress Abilities API
+## WordPress Abilities API (WordPress 6.9+)
 
-If the WordPress Abilities API is available, these abilities are registered:
+If running WordPress 6.9+ with the Abilities API available, these abilities are registered for AI agents:
 
 - `stripe_get_config` - Get configuration status (without secrets)
 - `stripe_test_connection` - Test the API connection
