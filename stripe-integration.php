@@ -13,16 +13,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-// Hard requirement: WordPress 6.9+
-if (version_compare(get_bloginfo('version'), '6.9', '<')) {
-    add_action('admin_notices', static function (): void {
-        echo '<div class="notice notice-error"><p>';
-        echo esc_html__('Stripe Integration requires WordPress 6.9 or higher.', 'stripe-integration');
-        echo '</p></div>';
-    });
-    return;
-}
-
 define('STRIPE_INTEGRATION_VERSION', '1.0.0');
 define('STRIPE_INTEGRATION_PATH', plugin_dir_path(__FILE__));
 define('STRIPE_INTEGRATION_URL', plugin_dir_url(__FILE__));
