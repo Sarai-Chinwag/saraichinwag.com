@@ -1,0 +1,31 @@
+# Composer
+/vendor/
+
+# Build output
+/dist/
+
+# WordPress
+.DS_Store
+.htaccess
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+error_log
+
+# Cache
+*.cache
+
+# Backups
+*.bak
+*~.DS_Store
+
+# Documentation sync
+/docs/.docs-sync.json
+node_modules/
+build/sell-my-images.zip
