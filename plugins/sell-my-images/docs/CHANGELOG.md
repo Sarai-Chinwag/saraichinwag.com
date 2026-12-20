@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.2] - 2026-12-20
+
+### Fixed
+- tab-indent the activation fix and exclude build config from the package
+- don't fail activation when the jobs table already exists
+
 ## [1.7.1] - 2026-03-08
 
 ### Added
