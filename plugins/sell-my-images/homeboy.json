@@ -10456,6 +10456,14 @@
   },
   "id": "sell-my-images",
   "remote_path": "wp-content/plugins/sell-my-images",
+  "scopes": {
+    "package": {
+      "exclude": [
+        "webpack.config.js",
+        "tsconfig.json"
+      ]
+    }
+  },
   "version_targets": [
     {
       "file": "sell-my-images.php",
