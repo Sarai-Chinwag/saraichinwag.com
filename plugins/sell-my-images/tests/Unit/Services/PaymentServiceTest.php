@@ -14,12 +14,10 @@ use SellMyImages\Services\PaymentService;
 use SellMyImages\Managers\JobManager;
 use StripeIntegration\StripeClient;
 
-if ( ! class_exists( 'SMI_TestCase' ) ) {
-	return;
+// The stub stands in for StripeIntegration\StripeClient only when the real plugin isn't loaded.
+if ( ! class_exists( StripeClient::class ) ) {
+	require_once dirname( __DIR__, 2 ) . '/stubs/StripeClientStub.php';
 }
-
-// Load StripeClient stub before any test runs.
-require_once dirname( __DIR__, 2 ) . '/stubs/StripeClientStub.php';
 
 /**
  * PaymentServiceTest class
@@ -38,6 +36,10 @@ class PaymentServiceTest extends \WP_UnitTestCase {
 	 */
 	public function set_up(): void {
 		parent::set_up();
+
+		if ( ! method_exists( StripeClient::class, 'reset' ) ) {
+			$this->markTestSkipped( 'Needs the StripeClient stub; the real stripe-integration plugin is loaded.' );
+		}
 
 		StripeClient::reset();
 
