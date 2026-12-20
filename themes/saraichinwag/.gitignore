@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Development files
+plan.md
+
+# WordPress
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/backup-db/
+wp-content/ai1wm-backups/
+wp-content/themes/twenty*/
+wp-content/plugins/hello.php
+wp-content/plugins/akismet/
+
+# Logs
+*.log
+error_log
+access_log
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+
+# Composer (if any)
+vendor/
+composer.lock
+
+# Documentation sync files
+docs/.docs-sync.json
+
+# Build output
+dist/

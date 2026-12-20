@@ -1,0 +1,301 @@
+/* ===== SINGLE VIEW STYLES ===== */
+/* Only loaded on single posts, recipes, and pages for performance optimization */
+
+/* ===== ENTRY HEADER & CONTENT ===== */
+
+/* Single post/page title styling */
+h1.entry-title {
+    margin: 15px 0;
+    line-height: 1.4;
+}
+
+/* Entry content image centering */
+.entry-content img {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Ensure WordPress block images stay centered on larger screens */
+.entry-content figure.wp-block-image {
+    display: block;
+    text-align: center;
+}
+
+.entry-content figure.wp-block-image > img,
+.entry-content .wp-block-image img,
+.entry-content img.aligncenter {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (min-width: 769px) {
+    .entry-content figure.wp-block-image:not(.alignleft):not(.alignright):not(.alignfull):not(.alignwide),
+    .entry-content figure.aligncenter {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ===== BADGE-BREADCRUMB NAVIGATION ===== */
+
+/* Badge-breadcrumbs for single posts */
+.post-badge-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0 10px 0;
+    padding: 0;
+}
+
+.badge-breadcrumb {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 0.75em;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.badge-category {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.badge-category:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.badge-tag {
+    background-color: var(--color-tertiary);
+    color: var(--color-background);
+}
+
+.badge-tag:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ===== IMAGE ANCHORING ===== */
+
+/* Anchor wrapper around images inside single posts for direct deep links */
+.sc-image-anchor {
+    display: inline-block;
+    scroll-margin-top: 40px; /* cushion for admin bar, adjust if header becomes sticky */
+    position: relative;
+}
+
+/* ===== RANDOM DISCOVERY SECTION ===== */
+
+.random-discovery {
+    margin: 30px 0;
+    padding: 20px 0;
+    border-top: 3px dashed var(--color-tertiary);
+}
+
+.random-discovery .widget-title {
+    text-align: center;
+    margin-bottom: 20px;
+    background: var(--color-primary);
+    color: var(--color-background);
+    padding: 8px 15px;
+    border-bottom: 4px solid #000;
+    border-radius: 10px;
+    width: max-content;
+    margin: 0 auto 20px;
+}
+
+.discovery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 15px;
+}
+
+.discovery-post {
+    flex: 1 1 30%;
+    max-width: 30%;
+    min-width: 250px;
+    text-align: center;
+}
+
+.discovery-post .entry-title {
+    font-size: 1.1em;
+    margin: 10px 0 5px;
+    line-height: 1.4;
+}
+
+.discovery-post .entry-title a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+}
+
+.discovery-post .entry-title a:hover {
+    text-decoration-color: var(--color-tertiary);
+}
+
+.discovery-post .post-thumbnail {
+    margin-bottom: 10px;
+}
+
+/* ===== RELATED POSTS SECTION (You Might Also Like) ===== */
+
+.related-posts-section {
+    margin: 40px 0 20px;
+    padding: 25px 0;
+    border-top: 2px solid var(--color-border);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.related-posts-title {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.3em;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+}
+
+.related-posts-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--color-primary);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.related-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.related-post-item {
+    text-align: center;
+}
+
+.related-post-thumbnail {
+    margin-bottom: 12px;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+}
+
+.related-post-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.related-post-item:hover .related-post-thumbnail img {
+    transform: scale(1.05);
+}
+
+.related-post-title {
+    font-size: 0.95em;
+    margin: 0;
+    line-height: 1.4;
+    font-family: var(--font-body);
+}
+
+.related-post-title a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.related-post-title a:hover {
+    color: var(--color-primary);
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+/* Tablet and smaller */
+@media (max-width: 900px) {
+    .related-posts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .related-posts-section {
+        padding: 20px 0;
+    }
+    
+    .related-posts-title {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .post-badge-breadcrumbs {
+        margin: 10px auto 8px;
+        gap: 6px;
+    }
+
+    .badge-breadcrumb {
+        padding: 5px 10px;
+        font-size: 0.7em;
+    }
+
+    .random-discovery {
+        margin: 20px 0;
+        padding: 15px 0;
+    }
+
+    .discovery-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .discovery-post {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .discovery-post .post-thumbnail {
+        margin-bottom: 15px;
+    }
+    
+    .related-posts-section {
+        margin: 30px 0 15px;
+        padding: 15px 0;
+    }
+    
+    .related-posts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .related-post-thumbnail {
+        margin-bottom: 8px;
+        border-radius: 6px;
+    }
+    
+    .related-post-title {
+        font-size: 0.85em;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 400px) {
+    .related-posts-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .related-post-title {
+        font-size: 0.8em;
+    }
+}
