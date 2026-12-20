@@ -111,11 +111,8 @@ Key functions (in `inc/queries/image-mode/`):
 ## Installation
 
 ```bash
-# Development
-git clone [repo] wp-content/themes/saraichinwag/
-
-# Production build
-./build.sh  # Creates dist/saraichinwag.zip
+# Production build (from the monorepo root)
+homeboy build saraichinwag
 ```
 
 ## Configuration
@@ -141,8 +138,7 @@ saraichinwag/
 │   │   └── image-mode/    # Gallery system
 │   └── assets/            # CSS/JS by feature
 ├── template-parts/        # Reusable components
-├── js/                    # Frontend scripts
-└── build.sh              # Production packager
+└── js/                    # Frontend scripts
 ```
 
 ## Documentation

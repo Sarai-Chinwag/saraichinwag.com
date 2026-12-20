@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Environment
 
-This is a WordPress theme for "Sarai Chinwag" with a production build system. Files can be directly edited for development, with changes immediately reflected. The theme includes build.sh for creating optimized production packages.
+This is a WordPress theme for "Sarai Chinwag". Files can be directly edited for development, with changes immediately reflected. Homeboy builds the production package.
 
 ### Admin Settings
 The theme includes an admin settings page accessible via **Settings → Theme Settings** in the WordPress admin. This page allows configuration of:
@@ -384,30 +384,13 @@ The theme provides seamless font integration between WordPress editors and front
 
 ## Build System
 
-### Production Build
-- **build.sh**: Creates optimized production package with versioned ZIP file
-- **VSCode Integration**: .vscode/tasks.json provides build commands (Ctrl/Cmd+Shift+P → "Tasks: Run Task")
-- **Output Location**: /dist directory contains clean theme and saraichinwag.zip
-- **Exclusions**: Removes /docs, .git, build.sh, .vscode, and .md files from production
-- **Automatic Versioning**: Extracts version from style.css for consistent packaging
+The theme lives in the [saraichinwag.com monorepo](../../README.md). Homeboy builds and deploys it; there is no theme-local build script.
 
-### Development Commands
 ```bash
-# Create production build
-./build.sh
-
-# VSCode tasks available:
-# - Build Theme (default)
-# - Clean Build 
-# - Build and Clean (sequence)
-# - Test Build Script (dry run)
+homeboy build saraichinwag   # build/saraichinwag.zip
 ```
 
-### Development Workflow
-1. Edit PHP, CSS, or JS files directly for development
-2. Changes are immediately reflected (CSS/JS have dynamic versioning via `filemtime()`)
-3. Run build.sh when ready for production deployment
-4. Install dist/saraichinwag.zip in WordPress for production
+Merging to `main` releases (version bump + changelog from conventional commits) and deploys automatically. CSS/JS are cache-busted with `filemtime()`.
 
 ### Testing & Debugging
 - Test functionality directly in WordPress environment
