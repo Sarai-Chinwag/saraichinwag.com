@@ -1,0 +1,70 @@
+{
+  "domain": "saraichinwag.com",
+  "server_id": "sarai-chinwag",
+  "base_path": "/var/www/saraichinwag.com",
+  "path_roots": {
+    "wp_content": "wp-content"
+  },
+  "remote_files": {
+    "pinned_files": []
+  },
+  "remote_logs": {
+    "pinned_logs": [
+      {
+        "path": "wp-content/debug.log",
+        "label": "WordPress Debug Log",
+        "tail_lines": 100
+      },
+      {
+        "path": "/var/log/nginx/error.log",
+        "label": "Nginx Error Log",
+        "tail_lines": 200
+      }
+    ]
+  },
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "name": "",
+    "user": "",
+    "use_ssh_tunnel": true
+  },
+  "api": {
+    "enabled": false,
+    "base_url": ""
+  },
+  "sub_targets": [],
+  "shared_tables": [],
+  "components": [
+    {
+      "id": "saraichinwag",
+      "remote_path": "wp-content/themes/saraichinwag",
+      "local_path": "themes/saraichinwag"
+    },
+    {
+      "id": "lean-seo",
+      "remote_path": "wp-content/plugins/lean-seo",
+      "local_path": "plugins/lean-seo"
+    },
+    {
+      "id": "sarai-analytics",
+      "remote_path": "wp-content/plugins/sarai-analytics",
+      "local_path": "plugins/sarai-analytics"
+    },
+    {
+      "id": "sarai-site",
+      "remote_path": "wp-content/plugins/sarai-site",
+      "local_path": "plugins/sarai-site"
+    },
+    {
+      "id": "sell-my-images",
+      "remote_path": "wp-content/plugins/sell-my-images",
+      "local_path": "plugins/sell-my-images"
+    },
+    {
+      "id": "stripe-integration",
+      "remote_path": "wp-content/plugins/stripe-integration",
+      "local_path": "plugins/stripe-integration"
+    }
+  ]
+}

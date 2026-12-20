@@ -1,0 +1,23 @@
+{
+  "auto_cleanup": false,
+  "changelog_target": "docs/CHANGELOG.md",
+  "extensions": {
+    "wordpress": {}
+  },
+  "id": "sell-my-images",
+  "remote_path": "wp-content/plugins/sell-my-images",
+  "version_targets": [
+    {
+      "file": "sell-my-images.php",
+      "pattern": "(?m)^\\s*\\*?\\s*Version:\\s*([0-9.]+)"
+    },
+    {
+      "file": "sell-my-images.php",
+      "pattern": "SMI_VERSION',\\s*'([0-9.]+)'"
+    },
+    {
+      "file": "package.json",
+      "pattern": "\\\"version\\\":\\s*\\\"([0-9.]+)\\\""
+    }
+  ]
+}

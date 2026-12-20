@@ -1,0 +1,19 @@
+{
+  "auto_cleanup": false,
+  "changelog_target": "docs/CHANGELOG.md",
+  "extensions": {
+    "wordpress": {}
+  },
+  "id": "stripe-integration",
+  "remote_path": "wp-content/plugins/stripe-integration",
+  "version_targets": [
+    {
+      "file": "stripe-integration.php",
+      "pattern": "(?m)^\\s*\\*?\\s*Version:\\s*([0-9.]+)"
+    },
+    {
+      "file": "stripe-integration.php",
+      "pattern": "STRIPE_INTEGRATION_VERSION',\\s*'([0-9.]+)'"
+    }
+  ]
+}

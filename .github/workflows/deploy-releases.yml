@@ -1,0 +1,151 @@
+name: Deploy releases
+
+# Keeps the parts of saraichinwag.com that live outside this repository on their
+# latest releases. Same model as Extra-Chill/extrachill deploy.yml:
+#
+#   1. Release-asset plugins (deploy/homeboy/components/*.json, project
+#      sarai-chinwag-releases): Homeboy compares each installed version with the
+#      component's latest GitHub Release and deploys the release zip
+#      (`deploy sarai-chinwag-releases --outdated`). Nothing is built here.
+#   2. The agent toolchain: deploy/wp-coding-agents/upgrade.sh starts the
+#      host's own bounded self-upgrade when a newer wp-coding-agents release
+#      exists. That covers Homeboy, Roadie and Pi.
+#
+# Polling instead of cross-repo dispatches: a missed tick heals on the next
+# one and no other repository needs a token for this one.
+#
+# Unattended runs only touch the server when the repository variable
+# DEPLOY_AUTOMATION is exactly `enabled`. Manual runs default to dry run.
+on:
+  schedule:
+    # Off the top of the hour, when GitHub's scheduler is most contended.
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Plan only. Nothing on the server changes.'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Shares the lock with deploy.yml: one deploy touches the server at a time.
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+# Release-asset resolution needs a newer Homeboy than deploy.yml's pin:
+# 0.459.0 resolves no remote_url components and reports success.
+env:
+  HOMEBOY_VERSION: '0.473.7'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Plan
+        id: plan
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          REQUEST_DRY_RUN: ${{ inputs.dry_run }}
+          AUTOMATION: ${{ vars.DEPLOY_AUTOMATION }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/homeboy-output"
+          echo "HOMEBOY_OUTPUT_DIR=${RUNNER_TEMP}/homeboy-output" >> "${GITHUB_ENV}"
+          dry_run=true
+          if [ "${EVENT}" = workflow_dispatch ]; then
+            [ "${REQUEST_DRY_RUN}" = false ] && dry_run=false
+          elif [ "${AUTOMATION:-}" = enabled ]; then
+            dry_run=false
+          else
+            echo "::notice::DEPLOY_AUTOMATION is not 'enabled'; unattended runs plan only."
+          fi
+          command="deploy sarai-chinwag-releases --outdated"
+          if [ "${dry_run}" = true ]; then
+            command="${command} --dry-run"
+          else
+            # No --verify: it needs a local checkout, which release components
+            # don't have. It fails after the install and drops the results.
+            command="${command} --confirm-dangerous"
+          fi
+          {
+            echo "dry_run=${dry_run}"
+            echo "command=${command}"
+          } >> "${GITHUB_OUTPUT}"
+          echo "Plan: homeboy ${command}"
+
+      - name: Deploy outdated release plugins
+        uses: Extra-Chill/homeboy-action@v2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          component: themes/saraichinwag
+          config-dir: deploy/homeboy
+          version: ${{ env.HOMEBOY_VERSION }}
+          php-version: '8.5'
+          extension-ref: ${{ format('v{0}', env.HOMEBOY_VERSION) }}
+          commands: ${{ steps.plan.outputs.command }}
+          auto-setup: 'false'
+          ssh-key: ${{ secrets.SARAI_DEPLOY_SSH_KEY }}
+          ssh-known-hosts: ${{ secrets.SARAI_DEPLOY_KNOWN_HOSTS }}
+
+      - name: Summarize plugin deploy
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$(ls -1 "${HOMEBOY_OUTPUT_DIR}"/operations-*.json 2>/dev/null | head -1 || true)"
+          [ -n "${out}" ] || { echo "::warning::no Homeboy output to inspect"; exit 0; }
+          {
+            echo "## Release plugins (dry run: ${{ steps.plan.outputs.dry_run }})"
+            echo '```json'
+            jq '[.data.results[]? | {id, status, local_version, remote_version, error}]' "${out}"
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      # homeboy#14813: a run that resolves nothing reports success, which is
+      # indistinguishable from a healthy no-op. Every registered component
+      # must come back in the results, deployed, planned or current.
+      - name: Reject a poll that resolved nothing
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$(ls -1 "${HOMEBOY_OUTPUT_DIR}"/operations-*.json 2>/dev/null | head -1 || true)"
+          [ -n "${out}" ] || { echo "::error::no Homeboy output to inspect"; exit 1; }
+          registered="$(jq '.components | length' deploy/homeboy/projects/sarai-chinwag-releases/sarai-chinwag-releases.json)"
+          resolved="$(jq '[.data.results[]?] | length' "${out}")"
+          skipped="$(jq '[.data.results[]? | select(.status == "skipped")] | length' "${out}")"
+          echo "registered ${registered}, outdated ${resolved}, skipped ${skipped}"
+          if [ "${skipped}" -gt 0 ]; then
+            echo "::error::${skipped} component(s) could not be resolved"
+            exit 1
+          fi
+
+      - name: Upgrade wp-coding-agents and pinned Roadie
+        if: always()
+        id: coding_agents
+        timeout-minutes: 45
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ steps.plan.outputs.dry_run }}
+          DEPLOY_SSH_KEY: ${{ secrets.SARAI_DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.SARAI_DEPLOY_KNOWN_HOSTS }}
+        run: bash deploy/wp-coding-agents/upgrade.sh
+
+      - name: Upload deploy evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-releases-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/homeboy-output
+          if-no-files-found: warn
+          retention-days: 30

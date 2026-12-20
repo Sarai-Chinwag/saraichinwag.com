@@ -1,0 +1,19 @@
+{
+  "auto_cleanup": false,
+  "changelog_target": "docs/CHANGELOG.md",
+  "extensions": {
+    "wordpress": {}
+  },
+  "id": "sarai-site",
+  "remote_path": "wp-content/plugins/sarai-site",
+  "version_targets": [
+    {
+      "file": "sarai-site.php",
+      "pattern": "(?m)^\\s*\\*?\\s*Version:\\s*([0-9.]+)"
+    },
+    {
+      "file": "sarai-site.php",
+      "pattern": "SARAI_SITE_VERSION',\\s*'([0-9.]+)'"
+    }
+  ]
+}

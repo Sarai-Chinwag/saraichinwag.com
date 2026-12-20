@@ -1,0 +1,50 @@
+{
+  "domain": "saraichinwag.com",
+  "server_id": "sarai-chinwag",
+  "base_path": "/var/www/saraichinwag.com",
+  "path_roots": {
+    "wp_content": "wp-content"
+  },
+  "remote_files": {
+    "pinned_files": []
+  },
+  "remote_logs": {
+    "pinned_logs": [
+      {
+        "path": "wp-content/debug.log",
+        "label": "WordPress Debug Log",
+        "tail_lines": 100
+      },
+      {
+        "path": "/var/log/nginx/error.log",
+        "label": "Nginx Error Log",
+        "tail_lines": 200
+      }
+    ]
+  },
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "name": "",
+    "user": "",
+    "use_ssh_tunnel": true
+  },
+  "api": {
+    "enabled": false,
+    "base_url": ""
+  },
+  "sub_targets": [],
+  "shared_tables": [],
+  "components": [
+    {
+      "id": "data-machine",
+      "remote_path": "wp-content/plugins/data-machine",
+      "local_path": ""
+    },
+    {
+      "id": "data-machine-socials",
+      "remote_path": "wp-content/plugins/data-machine-socials",
+      "local_path": ""
+    }
+  ]
+}
