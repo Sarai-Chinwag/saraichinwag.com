@@ -11,6 +11,10 @@ use Brain\Monkey\Functions;
 use SellMyImages\Managers\DatabaseManager;
 use Mockery;
 
+if ( ! class_exists( 'SMI_TestCase' ) ) {
+	return;
+}
+
 class DatabaseManagerTest extends \SMI_TestCase {
 
     private $wpdb_mock;

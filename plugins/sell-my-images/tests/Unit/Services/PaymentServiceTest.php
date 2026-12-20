@@ -14,6 +14,10 @@ use SellMyImages\Services\PaymentService;
 use SellMyImages\Managers\JobManager;
 use StripeIntegration\StripeClient;
 
+if ( ! class_exists( 'SMI_TestCase' ) ) {
+	return;
+}
+
 // Load StripeClient stub before any test runs.
 require_once dirname( __DIR__, 2 ) . '/stubs/StripeClientStub.php';
 

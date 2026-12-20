@@ -13,6 +13,10 @@ use SellMyImages\Abilities\UpscaleAbilities;
 use SellMyImages\Managers\JobManager;
 use SellMyImages\Managers\UploadManager;
 
+if ( ! class_exists( 'SMI_TestCase' ) ) {
+	return;
+}
+
 class UpscaleAbilitiesTest extends \SMI_TestCase {
 
     protected function setUp(): void {

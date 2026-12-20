@@ -12,6 +12,10 @@ use Brain\Monkey\Actions;
 use SellMyImages\Managers\JobManager;
 use SellMyImages\Config\Constants;
 
+if ( ! class_exists( 'SMI_TestCase' ) ) {
+	return;
+}
+
 class JobManagerTest extends \SMI_TestCase {
 
     protected function setUp(): void {

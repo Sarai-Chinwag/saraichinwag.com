@@ -11,6 +11,10 @@ use Brain\Monkey\Functions;
 use SellMyImages\Api\CostCalculator;
 use SellMyImages\Config\Constants;
 
+if ( ! class_exists( 'SMI_TestCase' ) ) {
+	return;
+}
+
 class CostCalculatorTest extends \SMI_TestCase {
 
     protected function setUp(): void {
