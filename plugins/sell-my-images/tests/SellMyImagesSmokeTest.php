@@ -45,6 +45,12 @@ class SellMyImagesSmokeTest extends WP_UnitTestCase {
 		$this->assertEquals( 5.12, $result['customer_price'] );
 	}
 
+	public function test_create_tables_succeeds_when_the_table_already_exists(): void {
+		// Reactivation runs create_tables() against an existing, unchanged table.
+		$this->assertTrue( \SellMyImages\Managers\DatabaseManager::create_tables() );
+		$this->assertTrue( \SellMyImages\Managers\DatabaseManager::create_tables() );
+	}
+
 	public function test_invalid_resolution_costs_nothing(): void {
 		$result = \SellMyImages\Api\CostCalculator::calculate_cost_detailed( array( 'width' => 1000, 'height' => 1000 ), '3x' );
 

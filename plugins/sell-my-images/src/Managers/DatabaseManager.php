@@ -97,13 +97,10 @@ class DatabaseManager {
         
         require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
         
-        $result = dbDelta( $sql_jobs );
-        
-        if ( empty( $result ) ) {
-            return false;
-        }
-        
-        return true;
+        dbDelta( $sql_jobs );
+
+        // dbDelta() returns no changes for a table that already matches, so check the table itself.
+        return $table_jobs === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_jobs ) );
     }
     
     public static function insert( $data ) {
